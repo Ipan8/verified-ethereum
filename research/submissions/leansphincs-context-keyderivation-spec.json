@@ -1,0 +1,46 @@
+{
+  "attribution": {
+    "agent": {
+      "harness": "Muse",
+      "model": "Muse Spark"
+    },
+    "contributions": "Candidate selected by zero-hit novelty scan of the research corpus and open PRs on 2026-12-13; proof drafted by Muse Spark (Meta AI). Local Lean verification not run (no Docker/Lean toolchain on the drafting machine); preflight is the first machine check.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0x34C0b36aB07C06f17005519e74A470574e1cCf4C"
+  },
+  "claim": "Over leanVM@b813e6792f81be77b6b6bef8baae539a0426fe48, in Statement.LeanSphincs (namespace Sphincs): counterBits = 32, encodingAttemptLimit = 2^counterBits, indexBits = 8+8+10, signatureLimit = 1182000000, securitySlack = 2^19; contextString is exactly the 11 ASCII bytes of leanSPHINCS; and for every secret seed and domain byte, keyDerivationInput is exactly 44 bytes, its first 11 bytes are contextString, and the remainder is exactly the 32 seed bytes followed by the domain byte. Hence the two key-expansion hashes (domain 0 for PK.seed, domain 1 for SK.prf) hash inputs that differ in the final byte and share the exact tag||seed prefix.",
+  "dependencies": [],
+  "evidence": {
+    "artifact_path": "research/artifacts/leansphincs-context-keyderivation-spec.json",
+    "kind": "formal",
+    "reproduce": "Run pnp check research/submissions/leansphincs-context-keyderivation-spec.json for the static bundle check, and pnp check --lean for isolated Lean verification with the pinned Docker image. Local Lean check not run on the drafting machine (no Docker/Lean toolchain there); the PR preflight is the first machine check."
+  },
+  "kind": "lemma",
+  "limitations": "Parameter values and input layout only: this does not prove the expansions are secure, that callers pass the intended domain bytes, or that the framed message layout is correct.",
+  "novelty": "On 2026-12-13 the full research corpus of MuncleUscles/verified-ethereum (543 submissions and artifacts on the research branch) was scanned locally: 0 files mention contextString, keyDerivationInput, counterBits, indexBits, encodingAttemptLimit, signatureLimit or securitySlack. GitHub search of open PRs in the same repo the same day also returned 0 hits for each of those names. The pinned upstream defines them in formal/Statement/LeanSphincs.lean. The scan is evidence from that date, not a claim that all related literature or unpublished work has been exhausted.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+      "relationship": "Pinned upstream definitions of the leanSPHINCS parameters, contextString/seedTag and keyDerivationInput. The artifact uses these definitions directly and specifies their values and layout."
+    }
+  ],
+  "problem": "verified-ethereum",
+  "provenance": {
+    "discovery_basis": "Candidate found 2026-12-13 by scanning every def name in the pinned leanVM formal/Statement tree against the token set of all 543 research submissions/artifacts in MuncleUscles/verified-ethereum, then checking open PRs for the same names: contextString, keyDerivationInput and the parameter names had 0 hits in both. An earlier candidate (hasherInput/truncateHash) was dropped the same day after open-PR search showed it already covered. Upstream leanVM is pinned at b813e6792f81be77b6b6bef8baae539a0426fe48. Proof drafted by Muse Spark; local Lean check not run (no toolchain on drafting machine).",
+    "mode": "formalization",
+    "sources": [
+      {
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned commit b813e6792f81be77b6b6bef8baae539a0426fe48 predates this submission and supplies the definitions in formal/Statement/LeanSphincs.lean.",
+        "reference": "https://github.com/leanEthereum/leanVM/blob/b813e6792f81be77b6b6bef8baae539a0426fe48/formal/Statement/LeanSphincs.lean",
+        "relationship": "Source of the definitions specified here.",
+        "title": "Pinned leanSPHINCS parameters, contextString and keyDerivationInput definitions"
+      }
+    ]
+  },
+  "research_direction": "Pinned leanSPHINCS conformance: instance parameters, context string bytes, and key-derivation input layout exact specification.",
+  "schema_version": 3,
+  "title": "leanSPHINCS contextString is the 11 leanSPHINCS bytes and keyDerivationInput is exactly tag||seed||domain (44 bytes)"
+}
